@@ -150,7 +150,8 @@ final class UpdateChecker {
                       let data, let release = UpdateChecker.parseRelease(from: data)
                 else {
                     if userInitiated {
-                        self.presentFailure("GitHub didn’t return a release Pictor could read.")
+                        self.presentFailure(L10n.t("GitHub didn’t return a release Pictor could read.",
+                                                       "GitHub 返回的发布信息无法读取。"))
                     }
                     return
                 }
@@ -170,14 +171,20 @@ final class UpdateChecker {
 
     private func presentUpdate(_ release: Release) {
         let alert = NSAlert()
-        alert.messageText = "Pictor \(release.version) is available"
-        alert.informativeText = """
-        You’re running \(currentVersion). Paint doesn’t install updates for itself — \
-        the button below just opens the download page in your browser.
-        """
-        alert.addButton(withTitle: "Download…")
-        alert.addButton(withTitle: "Later")
-        alert.addButton(withTitle: "Skip This Version")
+        alert.messageText = L10n.t("Pictor \(release.version) is available",
+                                    "Pictor \(release.version) 可用")
+        alert.informativeText = L10n.t(
+            """
+            You’re running \(currentVersion). Paint doesn’t install updates for itself — \
+            the button below just opens the download page in your browser.
+            """,
+            """
+            当前版本为 \(currentVersion)。Pictor 不会自动安装更新—— \
+            下方按钮只会在浏览器中打开下载页面。
+            """)
+        alert.addButton(withTitle: L10n.t("Download…", "下载…"))
+        alert.addButton(withTitle: L10n.t("Later", "稍后"))
+        alert.addButton(withTitle: L10n.t("Skip This Version", "跳过此版本"))
 
         switch alert.runModal() {
         case .alertFirstButtonReturn:
@@ -191,19 +198,20 @@ final class UpdateChecker {
 
     private func presentUpToDate() {
         let alert = NSAlert()
-        alert.messageText = "You’re up to date"
-        alert.informativeText = "Pictor \(currentVersion) is the latest version."
-        alert.addButton(withTitle: "OK")
+        alert.messageText = L10n.t("You’re up to date", "已是最新版本")
+        alert.informativeText = L10n.t("Pictor \(currentVersion) is the latest version.",
+                                       "Pictor \(currentVersion) 已是最新版本。")
+        alert.addButton(withTitle: L10n.t("OK", "好"))
         alert.runModal()
     }
 
     private func presentFailure(_ reason: String) {
         let alert = NSAlert()
         alert.alertStyle = .warning
-        alert.messageText = "Couldn’t check for updates"
+        alert.messageText = L10n.t("Couldn’t check for updates", "无法检查更新")
         alert.informativeText = reason
-        alert.addButton(withTitle: "OK")
-        alert.addButton(withTitle: "Open Releases…")
+        alert.addButton(withTitle: L10n.t("OK", "好"))
+        alert.addButton(withTitle: L10n.t("Open Releases…", "打开发布页面…"))
         if alert.runModal() == .alertSecondButtonReturn {
             NSWorkspace.shared.open(downloadPage)
         }

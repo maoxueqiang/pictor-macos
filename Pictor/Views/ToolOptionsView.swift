@@ -102,7 +102,7 @@ final class ToolOptionsView: NSView {
         if tool.usesSize { addSizeSection(for: tool) }
         if tool.usesFillStyle { addFillStyleSection() }
         if tool.usesTolerance { addToleranceSection() }
-        if tool.isSelection { addTransparencySection(title: "Selection") }
+        if tool.isSelection { addTransparencySection(title: L10n.t("Selection", "选区")) }
         if tool == .text { addTextSection() }
         if tool == .magnifier { addZoomSection() }
 
@@ -135,7 +135,7 @@ final class ToolOptionsView: NSView {
     }
 
     private func addSizeSection(for tool: ToolKind) {
-        stack.addArrangedSubview(header(tool == .airbrush ? "Spread" : "Size"))
+        stack.addArrangedSubview(header(tool == .airbrush ? L10n.t("Spread", "扩散") : L10n.t("Size", "大小")))
 
         let preview = NibPreviewView()
         preview.translatesAutoresizingMaskIntoConstraints = false
@@ -162,7 +162,7 @@ final class ToolOptionsView: NSView {
     }
 
     private func addBrushShapeSection() {
-        stack.addArrangedSubview(header("Shape"))
+        stack.addArrangedSubview(header(L10n.t("Shape", "形状")))
         let control = NSSegmentedControl(images: BrushShape.allCases.map(shapeIcon),
                                          trackingMode: .selectOne,
                                          target: self, action: #selector(shapeChanged(_:)))
@@ -177,7 +177,7 @@ final class ToolOptionsView: NSView {
     }
 
     private func addFillStyleSection() {
-        stack.addArrangedSubview(header("Fill"))
+        stack.addArrangedSubview(header(L10n.t("Fill", "填充")))
         let control = NSSegmentedControl(images: ShapeFillStyle.allCases.map(fillStyleIcon),
                                          trackingMode: .selectOne,
                                          target: self, action: #selector(fillStyleChanged(_:)))
@@ -193,7 +193,7 @@ final class ToolOptionsView: NSView {
     }
 
     private func addToleranceSection() {
-        stack.addArrangedSubview(header("Tolerance"))
+        stack.addArrangedSubview(header(L10n.t("Tolerance", "容差")))
         let slider = NSSlider(value: Double(PaintSettings.shared.fillTolerance),
                               minValue: 0, maxValue: 255,
                               target: self, action: #selector(toleranceChanged(_:)))
@@ -213,16 +213,17 @@ final class ToolOptionsView: NSView {
 
     private func addTransparencySection(title: String) {
         stack.addArrangedSubview(header(title))
-        let check = NSButton(checkboxWithTitle: "Transparent", target: self,
+        let check = NSButton(checkboxWithTitle: L10n.t("Transparent", "透明"), target: self,
                              action: #selector(transparencyChanged(_:)))
         check.state = PaintSettings.shared.transparentSelection ? .on : .off
         check.font = .systemFont(ofSize: 11)
-        check.toolTip = "Treat the background colour as see-through"
+        check.toolTip = L10n.t("Treat the background colour as see-through",
+                               "将背景色视为透明")
         stack.addArrangedSubview(check)
     }
 
     private func addTextSection() {
-        stack.addArrangedSubview(header("Font"))
+        stack.addArrangedSubview(header(L10n.t("Font", "字体")))
 
         let familyPopup = NSPopUpButton(frame: .zero, pullsDown: false)
         familyPopup.addItems(withTitles: NSFontManager.shared.availableFontFamilies)
@@ -273,14 +274,14 @@ final class ToolOptionsView: NSView {
         for index in 0 ..< 3 { traits.setWidth(contentWidth / 3, forSegment: index) }
         stack.addArrangedSubview(traits)
 
-        addTransparencySection(title: "Background")
+        addTransparencySection(title: L10n.t("Background", "背景"))
     }
 
     private var fontSizeField: NSTextField?
     private var fontStepper: NSStepper?
 
     private func addZoomSection() {
-        stack.addArrangedSubview(header("Zoom"))
+        stack.addArrangedSubview(header(L10n.t("Zoom", "缩放")))
         let presets: [CGFloat] = [1, 2, 4, 8]
         var row: NSStackView?
         for (index, level) in presets.enumerated() {

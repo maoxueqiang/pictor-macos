@@ -959,7 +959,7 @@ final class CanvasView: NSView, ToolHost, PaintDocumentObserver {
 
         document.beginEdit()
         renderText(text, in: rect)
-        document.commitEdit("Text")
+        document.commitEdit(L10n.t("Text", "文字"))
         invalidate(rect)
     }
 

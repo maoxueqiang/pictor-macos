@@ -34,8 +34,10 @@ final class PaletteView: NSView {
     override func draw(_ dirtyRect: NSRect) {
         let settings = PaintSettings.shared
 
-        drawWell(rect: backgroundWellRect, color: settings.background, label: "Background")
-        drawWell(rect: foregroundWellRect, color: settings.foreground, label: "Foreground")
+        drawWell(rect: backgroundWellRect, color: settings.background,
+                 label: L10n.t("Background", "背景色"))
+        drawWell(rect: foregroundWellRect, color: settings.foreground,
+                 label: L10n.t("Foreground", "前景色"))
         drawSwapGlyph()
         drawResetGlyph()
 
@@ -129,7 +131,7 @@ final class PaletteView: NSView {
 
     private func drawSwapGlyph() {
         guard let symbol = NSImage(systemSymbolName: "arrow.2.squarepath",
-                                   accessibilityDescription: "Swap colours") else { return }
+                                   accessibilityDescription: L10n.t("Swap colours", "交换颜色")) else { return }
         let configured = symbol.withSymbolConfiguration(
             NSImage.SymbolConfiguration(pointSize: 11, weight: .medium)) ?? symbol
         configured.tinted(with: .secondaryLabelColor).draw(in: swapGlyphRect)

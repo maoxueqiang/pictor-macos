@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A1B2C3D4E5F60718293A4B02 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B01 /* Localization.swift */; };
+		A1B2C3D4E5F60718293A4B04 /* LocalizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B03 /* LocalizationTests.swift */; };
 		08B27220212681C30DCE71D6 /* Brush.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B604603DF70514D2311FECC /* Brush.swift */; };
 		095DFFB20CD8A353B73E45AD /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C4A718BAF50B570BFB65176 /* AppDelegate.swift */; };
 		1332AAD1270FA7C3579D35FC /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 02E01F00B17723EC7725E628 /* AppIcon.icon */; };
@@ -54,6 +56,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		A1B2C3D4E5F60718293A4B01 /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B03 /* LocalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationTests.swift; sourceTree = "<group>"; };
 		02E01F00B17723EC7725E628 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		1D027E79E8A20937685A50B0 /* ToolKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolKind.swift; sourceTree = "<group>"; };
 		1D1AC1B2001F6520D66996F6 /* Tool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tool.swift; sourceTree = "<group>"; };
@@ -183,6 +187,7 @@
 			isa = PBXGroup;
 			children = (
 				8C4A718BAF50B570BFB65176 /* AppDelegate.swift */,
+				A1B2C3D4E5F60718293A4B01 /* Localization.swift */,
 				84879E79586A339379DB7C92 /* main.swift */,
 				A0B57182FC3096130E6E378A /* MainMenu.swift */,
 			);
@@ -193,6 +198,7 @@
 			isa = PBXGroup;
 			children = (
 				BD54835D1EAEB064A09989F0 /* DocumentTests.swift */,
+				A1B2C3D4E5F60718293A4B03 /* LocalizationTests.swift */,
 				46C8477505CD8D2B49B36681 /* RasterCoreTests.swift */,
 				FB867ED0EBD25D30D19D6970 /* ToolTests.swift */,
 				736743ACBF9852EE18D70421 /* UpdateCheckerTests.swift */,
@@ -303,6 +309,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				28D2776D304B63813FC979EE /* DocumentTests.swift in Sources */,
+				A1B2C3D4E5F60718293A4B04 /* LocalizationTests.swift in Sources */,
 				A8DFFA307CE9150541596BA1 /* RasterCoreTests.swift in Sources */,
 				F3B5C67F89DD4BD98A77DC1D /* ToolTests.swift in Sources */,
 				63E5FB270112822AF963826D /* UpdateCheckerTests.swift in Sources */,
@@ -320,6 +327,7 @@
 				17D122515BF1BC6F012BBD19 /* DrawingTools.swift in Sources */,
 				1CF023457432AABDA14A0C4A /* FloodFill.swift in Sources */,
 				8ED9625099449F94AA0F87FC /* ImageDialogs.swift in Sources */,
+				A1B2C3D4E5F60718293A4B02 /* Localization.swift in Sources */,
 				5DE3352C0CEA03110E43E569 /* MainMenu.swift in Sources */,
 				4A2D9D7B11D34F3F0FE23CF7 /* PaintDocument.swift in Sources */,
 				C6C16F485913FB5204A4BE5A /* PaintSettings.swift in Sources */,

@@ -11,6 +11,8 @@ final class StatusBarView: NSView {
     private let canvasLabel = StatusBarView.makeLabel(width: 116)
     private let zoomPopup = NSPopUpButton(frame: .zero, pullsDown: false)
     private let gridToggle = NSButton()
+    private var canvasWidth = 0
+    private var canvasHeight = 0
 
     override var intrinsicContentSize: NSSize {
         NSSize(width: NSView.noIntrinsicMetric, height: 24)
@@ -30,7 +32,7 @@ final class StatusBarView: NSView {
             zoomPopup.lastItem?.tag = Int(level * 100)
         }
 
-        gridToggle.title = "Grid"
+        gridToggle.title = L10n.t("Grid", "网格")
         gridToggle.setButtonType(.pushOnPushOff)
         gridToggle.bezelStyle = .roundRect
         gridToggle.controlSize = .small
@@ -38,7 +40,8 @@ final class StatusBarView: NSView {
         gridToggle.target = self
         gridToggle.action = #selector(gridToggled(_:))
         gridToggle.state = PaintSettings.shared.showGrid ? .on : .off
-        gridToggle.toolTip = "Show the pixel grid (needs 4× zoom or more)"
+        gridToggle.toolTip = L10n.t("Show the pixel grid (needs 4× zoom or more)",
+                                    "显示像素网格（需要 4× 或更高缩放）")
 
         let spacer = NSView()
         spacer.setContentHuggingPriority(.init(1), for: .horizontal)
@@ -103,7 +106,19 @@ final class StatusBarView: NSView {
     }
 
     func setCanvasSize(width: Int, height: Int) {
-        canvasLabel.stringValue = "Canvas \(width) × \(height)"
+        canvasWidth = width
+        canvasHeight = height
+        canvasLabel.stringValue = L10n.t("Canvas \(width) × \(height)", "画布 \(width) × \(height)")
+    }
+
+    /// Refresh text that was baked in at init time.
+    func applyLocalization() {
+        gridToggle.title = L10n.t("Grid", "网格")
+        gridToggle.toolTip = L10n.t("Show the pixel grid (needs 4× zoom or more)",
+                                    "显示像素网格（需要 4× 或更高缩放）")
+        if canvasWidth > 0 || canvasHeight > 0 {
+            setCanvasSize(width: canvasWidth, height: canvasHeight)
+        }
     }
 
     func setZoom(_ zoom: CGFloat) {

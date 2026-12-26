@@ -32,13 +32,21 @@ final class ToolButton: NSControl {
         didSet { if isPressed != oldValue { needsDisplay = true } }
     }
 
+    /// Only our own hover tracking area, so AppKit's tooltip tracking area
+    /// (which it manages itself) is left intact.
+    private var hoverTrackingArea: NSTrackingArea?
+
     init(kind: ToolKind) {
         self.kind = kind
         super.init(frame: .zero)
         wantsLayer = true
+        applyLocalization()
+        setAccessibilityRole(.radioButton)
+    }
+
+    func applyLocalization() {
         toolTip = kind.helpText
         setAccessibilityLabel(kind.title)
-        setAccessibilityRole(.radioButton)
     }
 
     @available(*, unavailable)
@@ -93,10 +101,12 @@ final class ToolButton: NSControl {
 
     override func updateTrackingAreas() {
         super.updateTrackingAreas()
-        for area in trackingAreas { removeTrackingArea(area) }
-        addTrackingArea(NSTrackingArea(rect: bounds,
-                                       options: [.mouseEnteredAndExited, .activeInActiveApp, .inVisibleRect],
-                                       owner: self))
+        if let hoverTrackingArea { removeTrackingArea(hoverTrackingArea) }
+        let area = NSTrackingArea(rect: bounds,
+                                  options: [.mouseEnteredAndExited, .activeInActiveApp, .inVisibleRect],
+                                  owner: self)
+        addTrackingArea(area)
+        hoverTrackingArea = area
     }
 
     override func mouseEntered(with event: NSEvent) { isHovering = true }

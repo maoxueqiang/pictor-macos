@@ -22,22 +22,22 @@ enum ToolKind: Int, CaseIterable {
 
     var title: String {
         switch self {
-        case .freeFormSelect: return "Free-Form Select"
-        case .rectangleSelect: return "Select"
-        case .eraser: return "Eraser"
-        case .fill: return "Fill With Color"
-        case .pickColor: return "Pick Color"
-        case .magnifier: return "Magnifier"
-        case .pencil: return "Pencil"
-        case .brush: return "Brush"
-        case .airbrush: return "Airbrush"
-        case .text: return "Text"
-        case .line: return "Line"
-        case .curve: return "Curve"
-        case .rectangle: return "Rectangle"
-        case .polygon: return "Polygon"
-        case .ellipse: return "Ellipse"
-        case .roundedRectangle: return "Rounded Rectangle"
+        case .freeFormSelect: return L10n.t("Free-Form Select", "自由形状选择")
+        case .rectangleSelect: return L10n.t("Select", "选择")
+        case .eraser: return L10n.t("Eraser", "橡皮擦")
+        case .fill: return L10n.t("Fill With Color", "填充颜色")
+        case .pickColor: return L10n.t("Pick Color", "取色器")
+        case .magnifier: return L10n.t("Magnifier", "放大镜")
+        case .pencil: return L10n.t("Pencil", "铅笔")
+        case .brush: return L10n.t("Brush", "画笔")
+        case .airbrush: return L10n.t("Airbrush", "喷枪")
+        case .text: return L10n.t("Text", "文字")
+        case .line: return L10n.t("Line", "直线")
+        case .curve: return L10n.t("Curve", "曲线")
+        case .rectangle: return L10n.t("Rectangle", "矩形")
+        case .polygon: return L10n.t("Polygon", "多边形")
+        case .ellipse: return L10n.t("Ellipse", "椭圆")
+        case .roundedRectangle: return L10n.t("Rounded Rectangle", "圆角矩形")
         }
     }
 
@@ -143,9 +143,9 @@ enum ShapeFillStyle: Int, CaseIterable {
 
     var title: String {
         switch self {
-        case .outline: return "Outline"
-        case .filled: return "Filled"
-        case .outlineAndFill: return "Outline + Fill"
+        case .outline: return L10n.t("Outline", "轮廓")
+        case .filled: return L10n.t("Filled", "填充")
+        case .outlineAndFill: return L10n.t("Outline + Fill", "轮廓 + 填充")
         }
     }
 

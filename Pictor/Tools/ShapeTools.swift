@@ -9,7 +9,7 @@ class ShapeTool: Tool {
     private var anchor: PixelPoint?
     private var lastDirty = PixelRect.zero
 
-    var actionName: String { "Shape" }
+    var actionName: String { L10n.t("Shape", "形状") }
     /// Shift makes rectangles square and ellipses circular; for the line tool
     /// it snaps to 45° instead.
     var constrainsToSquare: Bool { true }
@@ -64,7 +64,7 @@ class ShapeTool: Tool {
 
 final class LineTool: ShapeTool {
     override var kind: ToolKind { .line }
-    override var actionName: String { "Line" }
+    override var actionName: String { L10n.t("Line", "直线") }
     override var constrainsToSquare: Bool { false }
 
     override func drawShape(from a: PixelPoint, to b: PixelPoint, context: ToolContext) -> PixelRect {
@@ -76,7 +76,7 @@ final class LineTool: ShapeTool {
 
 final class RectangleTool: ShapeTool {
     override var kind: ToolKind { .rectangle }
-    override var actionName: String { "Rectangle" }
+    override var actionName: String { L10n.t("Rectangle", "矩形") }
 
     override func drawShape(from a: PixelPoint, to b: PixelPoint, context: ToolContext) -> PixelRect {
         let rect = PixelRect.bounding(a, b)
@@ -95,7 +95,7 @@ final class RectangleTool: ShapeTool {
 
 final class RoundedRectangleTool: ShapeTool {
     override var kind: ToolKind { .roundedRectangle }
-    override var actionName: String { "Rounded Rectangle" }
+    override var actionName: String { L10n.t("Rounded Rectangle", "圆角矩形") }
 
     override func drawShape(from a: PixelPoint, to b: PixelPoint, context: ToolContext) -> PixelRect {
         let rect = PixelRect.bounding(a, b)
@@ -118,7 +118,7 @@ final class RoundedRectangleTool: ShapeTool {
 
 final class EllipseTool: ShapeTool {
     override var kind: ToolKind { .ellipse }
-    override var actionName: String { "Ellipse" }
+    override var actionName: String { L10n.t("Ellipse", "椭圆") }
 
     override func drawShape(from a: PixelPoint, to b: PixelPoint, context: ToolContext) -> PixelRect {
         let rect = PixelRect.bounding(a, b)
@@ -222,7 +222,7 @@ final class CurveTool: Tool {
         guard stage != .idle else { return }
         stage = .idle
         lastDirty = .zero
-        context.document.commitEdit("Curve")
+        context.document.commitEdit(L10n.t("Curve", "曲线"))
     }
 
     override func cancel(context: ToolContext) {
@@ -337,7 +337,7 @@ final class PolygonTool: Tool {
         drawPolygon(closed: true, context: context)
         points = []
         lastDirty = .zero
-        context.document.commitEdit("Polygon")
+        context.document.commitEdit(L10n.t("Polygon", "多边形"))
     }
 
     private func redraw(context: ToolContext) {

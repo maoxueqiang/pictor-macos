@@ -28,7 +28,7 @@ final class PaintWindowController: NSWindowController, NSWindowDelegate, CanvasV
             defer: false
         )
         window.minSize = NSSize(width: 760, height: 560)
-        window.title = "Untitled"
+        window.title = L10n.t("Untitled", "未命名")
         window.tabbingMode = .disallowed
         super.init(window: window)
         window.delegate = self
@@ -128,6 +128,8 @@ final class PaintWindowController: NSWindowController, NSWindowDelegate, CanvasV
         document.addObserver(self)
         NotificationCenter.default.addObserver(self, selector: #selector(settingsChanged),
                                                name: .paintSettingsDidChange, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(languageDidChange),
+                                               name: L10n.languageDidChange, object: nil)
 
         installToolbar()
         statusBar.setCanvasSize(width: document.image.width, height: document.image.height)
@@ -257,20 +259,27 @@ final class PaintWindowController: NSWindowController, NSWindowDelegate, CanvasV
 
         switch identifier {
         case ToolbarID.undo:
-            return item(identifier, "Undo", "arrow.uturn.backward", #selector(paintUndo(_:)))
+            return item(identifier, L10n.t("Undo", "撤销"), "arrow.uturn.backward",
+                        #selector(paintUndo(_:)))
         case ToolbarID.redo:
-            return item(identifier, "Redo", "arrow.uturn.forward", #selector(paintRedo(_:)))
+            return item(identifier, L10n.t("Redo", "重做"), "arrow.uturn.forward",
+                        #selector(paintRedo(_:)))
         case ToolbarID.zoomOut:
-            return item(identifier, "Zoom Out", "minus.magnifyingglass", #selector(zoomOut(_:)))
+            return item(identifier, L10n.t("Zoom Out", "缩小"), "minus.magnifyingglass",
+                        #selector(zoomOut(_:)))
         case ToolbarID.zoomIn:
-            return item(identifier, "Zoom In", "plus.magnifyingglass", #selector(zoomIn(_:)))
+            return item(identifier, L10n.t("Zoom In", "放大"), "plus.magnifyingglass",
+                        #selector(zoomIn(_:)))
         case ToolbarID.zoomFit:
-            return item(identifier, "Fit to Window", "arrow.up.left.and.arrow.down.right",
+            return item(identifier, L10n.t("Fit to Window", "适应窗口"),
+                        "arrow.up.left.and.arrow.down.right",
                         #selector(zoomToFit(_:)))
         case ToolbarID.grid:
-            return item(identifier, "Grid", "square.grid.3x3", #selector(toggleGrid(_:)))
+            return item(identifier, L10n.t("Grid", "网格"), "square.grid.3x3",
+                        #selector(toggleGrid(_:)))
         case ToolbarID.crop:
-            return item(identifier, "Crop to Selection", "crop", #selector(cropToSelection(_:)))
+            return item(identifier, L10n.t("Crop to Selection", "裁剪到选区"), "crop",
+                        #selector(cropToSelection(_:)))
         default:
             return nil
         }
@@ -286,6 +295,22 @@ final class PaintWindowController: NSWindowController, NSWindowDelegate, CanvasV
         canvasView?.refreshTextEditorAttributes()
         statusBar.setGrid(PaintSettings.shared.showGrid)
         window?.invalidateCursorRects(for: paletteView)
+    }
+
+    @objc private func languageDidChange() {
+        toolboxView.applyLocalization()
+        optionsView.rebuild()
+        paletteView.needsDisplay = true
+        statusBar.applyLocalization()
+        // Toolbar item labels are captured when the items are created, so
+        // rebuild the toolbar to pick up the new language.
+        if let window {
+            window.toolbar = nil
+            installToolbar()
+            if paintDocument?.fileURL == nil {
+                window.title = L10n.t("Untitled", "未命名")
+            }
+        }
     }
 
     private func applyToolChange(_ kind: ToolKind) {
@@ -573,13 +598,17 @@ final class PaintWindowController: NSWindowController, NSWindowDelegate, CanvasV
         switch action {
         case #selector(paintUndo(_:)):
             let name = documentUndoManager?.undoActionName ?? ""
-            menuItem.title = name.isEmpty ? "Undo" : "Undo \(name)"
+            menuItem.title = name.isEmpty
+                ? L10n.t("Undo", "撤销")
+                : L10n.t("Undo \(name)", "撤销 \(name)")
             // A floating selection or an unfinished shape is itself undoable
             // work, even before it has been written to the stack.
             return (documentUndoManager?.canUndo ?? false) || hasSelection || (document?.hasOpenEdit ?? false)
         case #selector(paintRedo(_:)):
             let name = documentUndoManager?.redoActionName ?? ""
-            menuItem.title = name.isEmpty ? "Redo" : "Redo \(name)"
+            menuItem.title = name.isEmpty
+                ? L10n.t("Redo", "重做")
+                : L10n.t("Redo \(name)", "重做 \(name)")
             return documentUndoManager?.canRedo ?? false
         case #selector(cut(_:)), #selector(delete(_:)), #selector(clearSelection(_:)),
              #selector(cropToSelection(_:)):

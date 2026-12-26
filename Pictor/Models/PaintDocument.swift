@@ -19,8 +19,8 @@ enum PaintError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .unreadableImage: return "That file isn’t an image Paint can open."
-        case .unwritableImage: return "Paint couldn’t encode the image in that format."
+        case .unreadableImage: return L10n.t("That file isn’t an image Paint can open.", "该文件不是 Pictor 能打开的图片。")
+        case .unwritableImage: return L10n.t("Paint couldn’t encode the image in that format.", "Pictor 无法以该格式编码图像。")
         }
     }
 }
@@ -241,10 +241,10 @@ final class PaintDocument: NSDocument {
                 ? PaintSettings.shared.background : nil
             selection.composite(onto: image, transparentColor: transparent)
             notifyImageChanged(selection.rect)
-            commitEdit("Selection")
+            commitEdit(L10n.t("Selection", "选择"))
         } else {
             // A marquee that was never moved changed nothing.
-            commitEdit("Selection")
+            commitEdit(L10n.t("Selection", "选择"))
         }
         notifySelectionChanged()
     }
@@ -255,7 +255,7 @@ final class PaintDocument: NSDocument {
         floatSelectionIfNeeded()
         self.selection = nil
         let rect = selection.rect
-        commitEdit("Delete")
+        commitEdit(L10n.t("Delete", "删除"))
         notifyImageChanged(rect)
         notifySelectionChanged()
     }
@@ -348,7 +348,7 @@ final class PaintDocument: NSDocument {
         beginEdit()
         image.fillAll(PaintSettings.shared.background)
         notifyImageChanged(image.bounds)
-        commitEdit("Clear Image")
+        commitEdit(L10n.t("Clear Image", "清除图像"))
     }
 
     func invertColors() {
@@ -361,7 +361,7 @@ final class PaintDocument: NSDocument {
         let inverted = image.inverted()
         image.restore(image.bounds, from: inverted.snapshot(inverted.bounds))
         notifyImageChanged(image.bounds)
-        commitEdit("Invert Colors")
+        commitEdit(L10n.t("Invert Colors", "反色"))
     }
 
     func flip(horizontal: Bool) {
@@ -374,7 +374,7 @@ final class PaintDocument: NSDocument {
         beginEdit()
         image.restore(image.bounds, from: flipped.snapshot(flipped.bounds))
         notifyImageChanged(image.bounds)
-        commitEdit(horizontal ? "Flip Horizontal" : "Flip Vertical")
+        commitEdit(horizontal ? L10n.t("Flip Horizontal", "水平翻转") : L10n.t("Flip Vertical", "垂直翻转"))
     }
 
     func rotate(degrees: Int) {
@@ -388,9 +388,9 @@ final class PaintDocument: NSDocument {
             beginEdit()
             image.restore(image.bounds, from: rotated.snapshot(rotated.bounds))
             notifyImageChanged(image.bounds)
-            commitEdit("Rotate")
+            commitEdit(L10n.t("Rotate", "旋转"))
         } else {
-            replaceImage(with: rotated, actionName: "Rotate")
+            replaceImage(with: rotated, actionName: L10n.t("Rotate", "旋转"))
         }
     }
 
@@ -398,7 +398,7 @@ final class PaintDocument: NSDocument {
         commitSelection()
         guard w != image.width || h != image.height, w > 0, h > 0 else { return }
         let resized = image.resizedCanvas(toWidth: w, height: h, background: PaintSettings.shared.background)
-        replaceImage(with: resized, actionName: "Image Attributes")
+        replaceImage(with: resized, actionName: L10n.t("Image Attributes", "图像属性"))
     }
 
     func stretch(horizontalPercent: Double, verticalPercent: Double,
@@ -416,7 +416,7 @@ final class PaintDocument: NSDocument {
                                    background: PaintSettings.shared.background)
         }
         guard result !== image else { return }
-        replaceImage(with: result, actionName: "Stretch/Skew")
+        replaceImage(with: result, actionName: L10n.t("Stretch/Skew", "拉伸/扭曲"))
     }
 
     /// Trims the canvas down to the current selection.
@@ -437,7 +437,7 @@ final class PaintDocument: NSDocument {
         }
         self.selection = nil
         notifySelectionChanged()
-        replaceImage(with: cropped, actionName: "Crop")
+        replaceImage(with: cropped, actionName: L10n.t("Crop", "裁剪"))
     }
 
     // MARK: - Reading and writing
@@ -541,12 +541,58 @@ final class PaintDocument: NSDocument {
         let nsImage = NSImage(size: rep.size)
         nsImage.addRepresentation(rep)
 
-        let view = NSImageView(frame: NSRect(origin: .zero, size: rep.size))
-        view.image = nsImage
-        view.imageScaling = .scaleProportionallyUpOrDown
-
         let info = printInfo.copy() as! NSPrintInfo
         for (key, value) in printSettings { info.dictionary()[key as NSString] = value }
+
+        // The view fills exactly the printable area and draws the whole image
+        // scaled to fit, so a large image prints on one page instead of being
+        // tiled across several.
+        let pageSize = info.imageablePageBounds.size
+        let view = ImagePrintView(image: nsImage, pageSize: pageSize)
         return NSPrintOperation(view: view, printInfo: info)
+    }
+}
+
+/// A one-page print view: draws the image scaled proportionally to fit the
+/// printable area, centred, with white behind any transparency.
+final class ImagePrintView: NSView {
+    let image: NSImage
+
+    init(image: NSImage, pageSize: NSSize) {
+        self.image = image
+        super.init(frame: NSRect(origin: .zero, size: pageSize))
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    override func knowsPageRange(_ range: NSRangePointer) -> Bool {
+        range.pointee = NSRange(location: 1, length: 1)
+        return true
+    }
+
+    override func rectForPage(_ page: Int) -> NSRect {
+        bounds
+    }
+
+    /// Where the image lands inside `area`, preserving its aspect ratio and
+    /// centred. Pure math so it can be tested without printing.
+    static func fittedImageRect(imageSize: NSSize, in area: NSRect) -> NSRect {
+        guard imageSize.width > 0, imageSize.height > 0,
+              area.width > 0, area.height > 0 else { return .zero }
+        let scale = min(area.width / imageSize.width, area.height / imageSize.height)
+        let size = NSSize(width: imageSize.width * scale, height: imageSize.height * scale)
+        return NSRect(x: area.midX - size.width / 2,
+                      y: area.midY - size.height / 2,
+                      width: size.width, height: size.height)
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        NSColor.white.setFill()
+        bounds.fill()
+        let target = Self.fittedImageRect(imageSize: image.size, in: bounds)
+        guard !target.isEmpty else { return }
+        image.draw(in: target, from: .zero, operation: .sourceOver, fraction: 1,
+                   respectFlipped: true, hints: [.interpolation: NSImageInterpolation.high.rawValue])
     }
 }

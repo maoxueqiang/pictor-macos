@@ -263,4 +263,47 @@ final class DocumentTests: XCTestCase {
         XCTAssertEqual(document.image.width, 80)
         XCTAssertEqual(document.image.height, 15)
     }
+
+    // MARK: Printing
+
+    func testPrintViewIsAlwaysOnePage() {
+        let view = ImagePrintView(image: NSImage(size: NSSize(width: 3024, height: 1898)),
+                                  pageSize: NSSize(width: 468, height: 648))
+        var range = NSRange(location: 0, length: 0)
+        XCTAssertTrue(view.knowsPageRange(&range))
+        XCTAssertEqual(range.location, 1)
+        XCTAssertEqual(range.length, 1)
+        XCTAssertEqual(view.rectForPage(1), view.bounds)
+    }
+
+    func testLargeLandscapeImageFitsInsidePrintableArea() {
+        let area = NSRect(x: 0, y: 0, width: 468, height: 648)
+        let rect = ImagePrintView.fittedImageRect(imageSize: NSSize(width: 3024, height: 1898),
+                                                  in: area)
+        XCTAssertEqual(rect.width, 468, accuracy: 0.001)
+        XCTAssertEqual(rect.height, 1898.0 / 3024 * 468, accuracy: 0.001)
+        XCTAssertLessThanOrEqual(rect.height, area.height)
+        XCTAssertEqual(rect.midX, area.midX, accuracy: 0.001)
+        XCTAssertEqual(rect.midY, area.midY, accuracy: 0.001)
+    }
+
+    func testTallImageFitsInsidePrintableArea() {
+        let area = NSRect(x: 0, y: 0, width: 468, height: 648)
+        let rect = ImagePrintView.fittedImageRect(imageSize: NSSize(width: 1000, height: 4000),
+                                                  in: area)
+        XCTAssertEqual(rect.height, 648, accuracy: 0.001)
+        XCTAssertEqual(rect.width, 1000.0 / 4000 * 648, accuracy: 0.001)
+        XCTAssertLessThanOrEqual(rect.width, area.width)
+    }
+
+    func testPrintOperationUsesOnePageViewSizedToImageableArea() throws {
+        let operation = try document.printOperation(withSettings: [:])
+        let view = try XCTUnwrap(operation.view as? ImagePrintView)
+        let expected = operation.printInfo.imageablePageBounds.size
+        XCTAssertEqual(view.bounds.size.width, expected.width, accuracy: 0.001)
+        XCTAssertEqual(view.bounds.size.height, expected.height, accuracy: 0.001)
+        var range = NSRange(location: 0, length: 0)
+        XCTAssertTrue(view.knowsPageRange(&range))
+        XCTAssertEqual(range.length, 1)
+    }
 }

@@ -50,6 +50,10 @@ final class ToolboxView: NSView {
         for button in buttons { button.isSelected = button.kind == current }
     }
 
+    func applyLocalization() {
+        for button in buttons { button.applyLocalization() }
+    }
+
     @objc private func pick(_ sender: ToolButton) {
         PaintSettings.shared.tool = sender.kind
         onSelect?(sender.kind)

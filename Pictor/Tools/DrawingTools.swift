@@ -10,7 +10,7 @@ class FreehandTool: Tool {
     private var straightMode = false
     private var straightDirty = PixelRect.zero
 
-    var actionName: String { "Draw" }
+    var actionName: String { L10n.t("Draw", "绘制") }
 
     func stamp(for context: ToolContext) -> BrushStamp {
         context.settings.currentStamp()
@@ -75,12 +75,12 @@ class FreehandTool: Tool {
 /// this is the tool you reach for when every pixel has to be deliberate.
 final class PencilTool: FreehandTool {
     override var kind: ToolKind { .pencil }
-    override var actionName: String { "Pencil" }
+    override var actionName: String { L10n.t("Pencil", "铅笔") }
 }
 
 final class BrushTool: FreehandTool {
     override var kind: ToolKind { .brush }
-    override var actionName: String { "Brush" }
+    override var actionName: String { L10n.t("Brush", "画笔") }
 }
 
 /// Lays down the background colour. Right-dragging turns it into Paint's
@@ -88,7 +88,7 @@ final class BrushTool: FreehandTool {
 /// everything else untouched.
 final class EraserTool: FreehandTool {
     override var kind: ToolKind { .eraser }
-    override var actionName: String { "Eraser" }
+    override var actionName: String { L10n.t("Eraser", "橡皮擦") }
 
     private var colorEraseMode = false
 
@@ -119,7 +119,7 @@ final class EraserTool: FreehandTool {
         if colorEraseMode {
             colorEraseMode = false
             lastColorErasePoint = nil
-            context.document.commitEdit("Color Eraser")
+            context.document.commitEdit(L10n.t("Color Eraser", "颜色橡皮擦"))
         } else {
             super.mouseUp(at: point, context: context)
         }
@@ -180,7 +180,7 @@ final class AirbrushTool: Tool {
 
     override func mouseUp(at point: PixelPoint, context: ToolContext) {
         lastPoint = nil
-        context.document.commitEdit("Airbrush")
+        context.document.commitEdit(L10n.t("Airbrush", "喷枪"))
     }
 
     override func cancel(context: ToolContext) {
@@ -209,7 +209,7 @@ final class FillTool: Tool {
         let dirty = FloodFill.fill(context.image, from: point, with: context.paintColor,
                                    tolerance: context.settings.fillTolerance)
         context.host.invalidate(dirty)
-        context.document.commitEdit("Fill With Color")
+        context.document.commitEdit(L10n.t("Fill With Color", "填充颜色"))
     }
 }
 

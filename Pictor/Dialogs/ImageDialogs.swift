@@ -49,18 +49,21 @@ enum AttributesDialog {
         let heightField = DialogKit.field("\(height)")
 
         let content = DialogKit.column([
-            DialogKit.row([DialogKit.label("Width:"), widthField, DialogKit.suffix("px")]),
-            DialogKit.row([DialogKit.label("Height:"), heightField, DialogKit.suffix("px")]),
+            DialogKit.row([DialogKit.label(L10n.t("Width:", "宽度：")), widthField,
+                            DialogKit.suffix("px")]),
+            DialogKit.row([DialogKit.label(L10n.t("Height:", "高度：")), heightField,
+                            DialogKit.suffix("px")]),
         ])
         content.frame = NSRect(x: 0, y: 0, width: 250, height: 66)
 
         let alert = NSAlert()
-        alert.messageText = "Image Attributes"
-        alert.informativeText = "The image is anchored to the top-left corner; "
-            + "new space is filled with the background colour."
+        alert.messageText = L10n.t("Image Attributes", "图像属性")
+        alert.informativeText = L10n.t(
+            "The image is anchored to the top-left corner; new space is filled with the background colour.",
+            "图像锚定在左上角；新增空间会用背景色填充。")
         alert.accessoryView = content
-        alert.addButton(withTitle: "OK")
-        alert.addButton(withTitle: "Cancel")
+        alert.addButton(withTitle: L10n.t("OK", "好"))
+        alert.addButton(withTitle: L10n.t("Cancel", "取消"))
         alert.window.initialFirstResponder = widthField
 
         alert.beginSheetModal(for: window) { response in
@@ -83,26 +86,30 @@ enum StretchSkewDialog {
         let hSkew = DialogKit.field("0")
         let vSkew = DialogKit.field("0")
 
-        let stretchHeader = NSTextField(labelWithString: "Stretch")
+        let stretchHeader = NSTextField(labelWithString: L10n.t("Stretch", "拉伸"))
         stretchHeader.font = .systemFont(ofSize: 11, weight: .semibold)
-        let skewHeader = NSTextField(labelWithString: "Skew")
+        let skewHeader = NSTextField(labelWithString: L10n.t("Skew", "扭曲"))
         skewHeader.font = .systemFont(ofSize: 11, weight: .semibold)
 
         let content = DialogKit.column([
             stretchHeader,
-            DialogKit.row([DialogKit.label("Horizontal:"), hStretch, DialogKit.suffix("%")]),
-            DialogKit.row([DialogKit.label("Vertical:"), vStretch, DialogKit.suffix("%")]),
+            DialogKit.row([DialogKit.label(L10n.t("Horizontal:", "水平：")), hStretch,
+                            DialogKit.suffix("%")]),
+            DialogKit.row([DialogKit.label(L10n.t("Vertical:", "垂直：")), vStretch,
+                            DialogKit.suffix("%")]),
             skewHeader,
-            DialogKit.row([DialogKit.label("Horizontal:"), hSkew, DialogKit.suffix("°")]),
-            DialogKit.row([DialogKit.label("Vertical:"), vSkew, DialogKit.suffix("°")]),
+            DialogKit.row([DialogKit.label(L10n.t("Horizontal:", "水平：")), hSkew,
+                            DialogKit.suffix("°")]),
+            DialogKit.row([DialogKit.label(L10n.t("Vertical:", "垂直：")), vSkew,
+                            DialogKit.suffix("°")]),
         ])
         content.frame = NSRect(x: 0, y: 0, width: 260, height: 190)
 
         let alert = NSAlert()
-        alert.messageText = "Stretch and Skew"
+        alert.messageText = L10n.t("Stretch and Skew", "拉伸和扭曲")
         alert.accessoryView = content
-        alert.addButton(withTitle: "OK")
-        alert.addButton(withTitle: "Cancel")
+        alert.addButton(withTitle: L10n.t("OK", "好"))
+        alert.addButton(withTitle: L10n.t("Cancel", "取消"))
         alert.window.initialFirstResponder = hStretch
 
         alert.beginSheetModal(for: window) { response in

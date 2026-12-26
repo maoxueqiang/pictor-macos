@@ -9,10 +9,10 @@ enum BrushShape: Int, CaseIterable {
 
     var displayName: String {
         switch self {
-        case .round: return "Round"
-        case .square: return "Square"
-        case .forwardSlash: return "Forward slash"
-        case .backSlash: return "Back slash"
+        case .round: return L10n.t("Round", "圆形")
+        case .square: return L10n.t("Square", "方形")
+        case .forwardSlash: return L10n.t("Forward slash", "正斜线")
+        case .backSlash: return L10n.t("Back slash", "反斜线")
         }
     }
 }
